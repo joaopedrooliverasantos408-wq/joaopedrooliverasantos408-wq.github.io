@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Princesa</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f8e6f0 0%, #f5d0e3 100%);
+            color: #5a3d5c;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .envelope {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(160, 50, 130, 0.2);
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e8e, #ff6b6b);
+        }
+        
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 107, 107, 0.5);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-80px) rotate(360deg); opacity: 0; }
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: #d44d80;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #8a4c7e;
+            margin-bottom: 30px;
+        }
+        
+        .photo-container {
+            width: 100%;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .photo-container img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .photo-container:hover img {
+            transform: scale(1.03);
+        }
+        
+        .message {
+            background: rgba(255, 240, 245, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            position: relative;
+            z-index: 2;
+            border-left: 5px solid #ff6b6b;
+        }
+        
+        .message p {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            line-height: 1.6;
+            text-align: center;
+            color: #5a3d5c;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 15px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: #d44d80;
+        }
+        
+        .qr-section {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .qr-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: #8a4c7e;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        #qrcode {
+            display: inline-block;
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .download-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .download-btn i {
+            margin-right: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #8a4c7e;
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hearts-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .hearts-container i {
+            color: #ff6b6b;
+            margin: 0 5px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .hearts-container i:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .hearts-container i:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            .subtitle {
+                font-size: 18px;
+            }
+            
+            .message p {
+                font-size: 18px;
+            }
+            
+            .envelope {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <div class="envelope">
+            <header>
+                <h1>Para Minha Princesa</h1>
+                <div class="subtitle">Cada dia ao seu lado é um conto de fadas</div>
+            </header>
+            
+            <div class="photo-container">
+                <img src="https://i.ibb.co/kYtzwwf/IMG-20240518-WA0021.jpg" alt="Nossa foto especial">
+            </div>
+            
+            <div class="message">
+                <p>Minha princesinha, eu te amo mais do que a mente humana pode processar, amo te amar, e amo ser amado por você. Quero que se sinta amada por mim todos os dias da nossa vida, e que mais e mais entenda o quanto eu te amo. Seus olhos são como a janela para o céu, e seu sorriso como a revelação do paraíso. És mais que linda, és magnífica ❤️</p>
+                <div class="signature">Com amor, depzinho</div>
+            </div>
+            
+            <div class="qr-section">
+                <h3>Compartilhe nosso amor</h3>
+                <div id="qrcode"></div>
+                <br>
+                <a id="downloadLink" download="nosso_amor_qr.png">
+                    <button class="download-btn"><i class="fas fa-download"></i> Baixar QR Code</button>
+                </a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Criado com todo o carinho do mundo para você</p>
+            <div class="hearts-container">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Gerar corações flutuantes
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartCount = 25;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Gerar QR Code
+        function generateQRCode() {
+            const websiteUrl = window.location.href;
+            const qrcodeElement = document.getElementById('qrcode');
+            
+            // Limpar qualquer QR code anterior
+            qrcodeElement.innerHTML = '';
+            
+            // Gerar novo QR code
+            QRCode.toCanvas(qrcodeElement, websiteUrl, 
+                { 
+                    width: 180,
+                    margin: 1,
+                    color: {
+                        dark: '#d44d80',
+                        light: '#ffffff'
+                    }
+                }, 
+                function (error) {
+                    if (error) console.error(error);
+                }
+            );
+            
+            // Criar link de download
+            QRCode.toDataURL(websiteUrl, { width: 300 }, function (err, url) {
+                if (err) {
+                    console.error(err);
+                    return;
+                }
+                document.getElementById('downloadLink').href = url;
+            });
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+            generateQRCode();
+        });
+    </script>
+</body>
+</html>
